@@ -42,15 +42,13 @@ export class ManagerPage {
     await this.firstNameInput.fill(firstname);
     await this.lastNameInput.fill(lastName);
     await this.postCodeInput.fill(postCode);
-    return await this.getDialogMessageAfter(() =>
-      this.addCustomerSubmitButton.click(),
-    );
+    return await this.clickAndGetDialogMessage(this.addCustomerSubmitButton);
   }
   async openAccount(customerName: string, currency: string) {
     await this.openAccountTab.click();
     await this.customerSelect.selectOption({ label: customerName });
     await this.currencySelect.selectOption({ label: currency });
-    return await this.getDialogMessageAfter(() => this.processButton.click());
+    return await this.clickAndGetDialogMessage(this.processButton);
   }
 
   async searchCustomer(name: string) {
@@ -76,15 +74,14 @@ export class ManagerPage {
       .getByRole("button", { name: "Delete" })
       .click();
   }
-  private async getDialogMessageAfter(
-    action: () => Promise<void>,
-  ): Promise<string> {
-    const [dialog] = await Promise.all([
-      this.page.waitForEvent("dialog"),
-      action(),
-    ]);
-    const message = dialog.message();
-    await dialog.accept();
+  private async clickAndGetDialogMessage(button: Locator) {
+    let message = "";
+    this.page.once("dialog", async (dialog) => {
+      message = dialog.message();
+      await dialog.accept();
+    });
+
+    await button.click();
     return message;
   }
 }
