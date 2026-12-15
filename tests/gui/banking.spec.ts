@@ -1,7 +1,7 @@
 import { test, expect } from "../../fixtures/testFixtures";
 import customers from "../../test-data/customers.json";
 
-test.describe("Banking Automation Tests", () => {
+test.describe("Bank Manager Flows", () => {
   for (const customer of customers) {
     test(`TC1 - Create new customer: ${customer.firstName} ${customer.lastName}`, async ({
       loginPage,
@@ -100,7 +100,9 @@ test.describe("Banking Automation Tests", () => {
     await managerPage.searchCustomer(customerWithAccount.firstName);
     await expect(managerPage.getAllCustomerRows()).toHaveCount(0);
   });
+});
 
+test.describe("Customer Flows", () => {
   test("TC6 - Create new Transaction", async ({
     loginPage,
     customerPage,
