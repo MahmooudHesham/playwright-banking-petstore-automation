@@ -37,9 +37,9 @@ export class ManagerPage {
     this.postCodeCells = page.locator("tbody tr td:nth-child(3)");
   }
 
-  async addCustomer(firstname: string, lastName: string, postCode: string) {
+  async addCustomer(firstName: string, lastName: string, postCode: string) {
     await this.addCustomerTab.click();
-    await this.firstNameInput.fill(firstname);
+    await this.firstNameInput.fill(firstName);
     await this.lastNameInput.fill(lastName);
     await this.postCodeInput.fill(postCode);
     return await this.clickAndGetDialogMessage(this.addCustomerSubmitButton);
@@ -51,8 +51,12 @@ export class ManagerPage {
     return await this.clickAndGetDialogMessage(this.processButton);
   }
 
-  async searchCustomer(name: string) {
+  async openCustomersTab() {
     await this.customersTab.click();
+  }
+
+  async searchCustomer(name: string) {
+    await this.openCustomersTab();
     await this.searchCustomerInput.fill(name);
   }
 
@@ -62,15 +66,15 @@ export class ManagerPage {
     });
   }
 
-  async soryByPostCode() {
+  async sortByPostCode() {
     await this.postCodeHeaderLink.click();
   }
 
   async getAllPostCodes() {
     return await this.postCodeCells.allInnerTexts();
   }
-  async deleteCustomer(firstname: string) {
-    await this.getCustomerRow(firstname)
+  async deleteCustomer(firstName: string) {
+    await this.getCustomerRow(firstName)
       .getByRole("button", { name: "Delete" })
       .click();
   }

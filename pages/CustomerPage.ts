@@ -10,8 +10,7 @@ export class CustomerPage {
   private readonly submitButton: Locator;
   private readonly depositMessage: Locator;
   private readonly transactionsTab: Locator;
-  private readonly startDateInput: Locator;
-  private readonly endDateInput: Locator;
+
   private readonly transactionRows: Locator;
 
   constructor(page: Page) {
@@ -24,8 +23,7 @@ export class CustomerPage {
     this.submitButton = page.locator('button[type="submit"]');
     this.depositMessage = page.getByText("Deposit Successful");
     this.transactionsTab = page.getByRole("button", { name: "Transactions" });
-    this.startDateInput = page.locator("#start");
-    this.endDateInput = page.locator("#end");
+
     this.transactionRows = page.locator("tbody tr");
   }
 
@@ -50,11 +48,6 @@ export class CustomerPage {
 
   async openTransactions() {
     await this.transactionsTab.click();
-  }
-
-  async filterTransactionsByDate(startDate: string, endDate: string) {
-    await this.startDateInput.fill(startDate);
-    await this.endDateInput.fill(endDate);
   }
 
   getTransactionRows(): Locator {

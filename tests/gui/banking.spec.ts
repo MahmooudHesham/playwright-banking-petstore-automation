@@ -39,7 +39,7 @@ test.describe("Banking Automation Tests", () => {
 
     await loginPage.goHome();
     await loginPage.loginAsCustomer();
-    await customerPage.selectCustomerAndLogin("Mahmoud Hesham");
+    await customerPage.selectCustomerAndLogin(fullName);
     const displayedAccount = await customerPage.getDisplayedAccountNumber();
     expect(displayedAccount).toEqual(accountNumber);
   });
@@ -70,12 +70,12 @@ test.describe("Banking Automation Tests", () => {
   }) => {
     await loginPage.goto();
     await loginPage.loginAsManager();
-    await managerPage.searchCustomer("");
+    await managerPage.openCustomersTab();
 
-    await managerPage.soryByPostCode();
+    await managerPage.sortByPostCode();
     const firstClickPostCodes = await managerPage.getAllPostCodes();
 
-    await managerPage.soryByPostCode();
+    await managerPage.sortByPostCode();
     const secondClickPostCodes = await managerPage.getAllPostCodes();
 
     const expectedAscending = [...firstClickPostCodes].sort();
