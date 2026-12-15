@@ -63,4 +63,25 @@ test.describe("Banking Automation Tests", () => {
     await expect(customerRow).toContainText(customerWithAccount.postCode);
     await expect(customerRow).toContainText(customerWithAccount.accountNumber);
   });
+
+  test("TC4 - Sort customers by PostCode", async ({
+    loginPage,
+    managerPage,
+  }) => {
+    await loginPage.goto();
+    await loginPage.loginAsManager();
+    await managerPage.searchCustomer("");
+
+    await managerPage.soryByPostCode();
+    const firstClickPostCodes = await managerPage.getAllPostCodes();
+
+    await managerPage.soryByPostCode();
+    const secondClickPostCodes = await managerPage.getAllPostCodes();
+
+    const expectedAscending = [...firstClickPostCodes].sort();
+    const expectedDescending = [...expectedAscending].reverse();
+
+    expect(firstClickPostCodes).toEqual(expectedDescending);
+    expect(secondClickPostCodes).toEqual(expectedAscending);
+  });
 });
