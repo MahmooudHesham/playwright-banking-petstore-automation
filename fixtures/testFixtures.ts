@@ -3,6 +3,7 @@ import { LoginPage } from "../pages/LoginPage";
 import { ManagerPage } from "../pages/ManagerPage";
 import { CustomerPage } from "../pages/CustomerPage";
 import customers from "../test-data/customers.json";
+import { PetApiClient } from "../utils/PetApiClient";
 
 export type CustomerData = {
   firstName: string;
@@ -17,6 +18,7 @@ type MyFixtures = {
   managerPage: ManagerPage;
   customerPage: CustomerPage;
   customerWithAccount: CustomerData;
+  petApi: PetApiClient;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -30,6 +32,10 @@ export const test = base.extend<MyFixtures>({
 
   customerPage: async ({ page }, use) => {
     await use(new CustomerPage(page));
+  },
+
+  petApi: async ({ request }, use) => {
+    await use(new PetApiClient(request));
   },
 
   customerWithAccount: async ({ loginPage, managerPage }, use) => {

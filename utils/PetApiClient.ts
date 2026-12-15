@@ -1,8 +1,8 @@
 import { APIRequestContext, APIResponse } from "@playwright/test";
 
 export class PetApiClient {
-  private request: APIRequestContext;
-  private baseUrl = "https://petstore.swagger.io/v2";
+  private readonly request: APIRequestContext;
+  private readonly baseUrl = "https://petstore.swagger.io/v2";
 
   constructor(request: APIRequestContext) {
     this.request = request;
@@ -20,7 +20,7 @@ export class PetApiClient {
       console.log("Request Body:", JSON.stringify(payload));
     }
     console.log(`Status Code: ${response.status()}`);
-    console.log("Response Body:", JSON.stringify(await response.json()));
+    console.log("Response Body:", await response.text());
   }
 
   async createPet(petData: object) {
