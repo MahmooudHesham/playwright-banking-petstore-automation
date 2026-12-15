@@ -43,4 +43,24 @@ test.describe("Banking Automation Tests", () => {
     const displayedAccount = await customerPage.getDisplayedAccountNumber();
     expect(displayedAccount).toEqual(accountNumber);
   });
+
+  test("TC3 - Search Customer", async ({
+    loginPage,
+    managerPage,
+    customerWithAccount,
+  }) => {
+    await loginPage.loginAsManager();
+    await managerPage.searchCustomer(customerWithAccount.firstName);
+
+    await expect(managerPage.getAllCustomerRows()).toHaveCount(1);
+
+    const customerRow = managerPage.getCustomerRow(
+      customerWithAccount.firstName,
+    );
+
+    await expect(customerRow).toBeVisible();
+    await expect(customerRow).toContainText(customerWithAccount.lastName);
+    await expect(customerRow).toContainText(customerWithAccount.postCode);
+    await expect(customerRow).toContainText(customerWithAccount.accountNumber);
+  });
 });

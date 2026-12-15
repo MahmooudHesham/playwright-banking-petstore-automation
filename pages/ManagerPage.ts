@@ -74,6 +74,11 @@ export class ManagerPage {
       .getByRole("button", { name: "Delete" })
       .click();
   }
+
+  getAllCustomerRows(): Locator {
+    return this.page.locator("tbody tr");
+  }
+
   private async clickAndGetDialogMessage(button: Locator) {
     let message = "";
     this.page.once("dialog", async (dialog) => {
