@@ -37,7 +37,7 @@ FedisAutomationTask/
 1. Clone the repository and open the project folder:
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/MahmooudHesham/playwright-banking-petstore-automation>
 cd FedisAutomationTask
 ```
 
