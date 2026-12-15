@@ -10,7 +10,6 @@ export class CustomerPage {
   private readonly submitButton: Locator;
   private readonly depositMessage: Locator;
   private readonly transactionsTab: Locator;
-
   private readonly transactionRows: Locator;
 
   constructor(page: Page) {
@@ -23,7 +22,6 @@ export class CustomerPage {
     this.submitButton = page.locator('button[type="submit"]');
     this.depositMessage = page.getByText("Deposit Successful");
     this.transactionsTab = page.getByRole("button", { name: "Transactions" });
-
     this.transactionRows = page.locator("tbody tr");
   }
 
