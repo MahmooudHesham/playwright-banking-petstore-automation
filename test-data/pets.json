@@ -1,0 +1,19 @@
+{
+  "newPet": {
+    "id": 442002,
+    "category": {
+      "id": 1,
+      "name": "Dogs"
+    },
+    "name": "Max",
+    "photoUrls": ["https://example.com/max.jpg"],
+    "tags": [
+      {
+        "id": 1,
+        "name": "friendly"
+      }
+    ],
+    "status": "available"
+  },
+  "searchStatus": "available"
+}
