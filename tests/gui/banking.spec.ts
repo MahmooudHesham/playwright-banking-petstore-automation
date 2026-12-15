@@ -100,4 +100,22 @@ test.describe("Banking Automation Tests", () => {
     await managerPage.searchCustomer(customerWithAccount.firstName);
     await expect(managerPage.getAllCustomerRows()).toHaveCount(0);
   });
+
+  test("TC6 - Create new Transaction", async ({
+    loginPage,
+    customerPage,
+    customerWithAccount,
+  }) => {
+    await loginPage.loginAsCustomer();
+    await customerPage.selectCustomerAndLogin(customerWithAccount.fullName);
+    const depositMessage = await customerPage.deposit("500");
+
+    await expect(depositMessage).toBeVisible();
+    await customerPage.openTransactions();
+
+    const transactionRows = customerPage.getTransactionRows();
+    await expect(transactionRows).toHaveCount(1);
+    await expect(transactionRows.first()).toContainText("500");
+    await expect(transactionRows.first()).toContainText("Credit");
+  });
 });

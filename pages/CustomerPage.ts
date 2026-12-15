@@ -43,6 +43,8 @@ export class CustomerPage {
     await this.depositTab.click();
     await this.amountInput.fill(amount);
     await this.submitButton.click();
+    await this.depositMessage.waitFor({ state: "visible" });
+    await this.page.waitForTimeout(1000);
     return this.depositMessage;
   }
 
