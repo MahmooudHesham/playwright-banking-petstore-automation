@@ -84,4 +84,20 @@ test.describe("Banking Automation Tests", () => {
     expect(firstClickPostCodes).toEqual(expectedDescending);
     expect(secondClickPostCodes).toEqual(expectedAscending);
   });
+
+  test("TC5 - Delete Customer", async ({
+    loginPage,
+    managerPage,
+    customerWithAccount,
+  }) => {
+    await loginPage.loginAsManager();
+
+    await managerPage.searchCustomer(customerWithAccount.firstName);
+    await expect(managerPage.getAllCustomerRows()).toHaveCount(1);
+
+    await managerPage.deleteCustomer(customerWithAccount.firstName);
+
+    await managerPage.searchCustomer(customerWithAccount.firstName);
+    await expect(managerPage.getAllCustomerRows()).toHaveCount(0);
+  });
 });
