@@ -2,8 +2,6 @@ import { Locator, Page } from "@playwright/test";
 
 export class LoginPage {
   private readonly page: Page;
-  private readonly url =
-    "https://www.globalsqa.com/angularJs-protractor/BankingProject/#/login";
   private readonly managerLoginButton: Locator;
   private readonly customerLoginButton: Locator;
   private readonly homeButton: Locator;
@@ -20,7 +18,7 @@ export class LoginPage {
   }
 
   async goto() {
-    await this.page.goto(this.url);
+    await this.page.goto("#");
   }
 
   async loginAsManager() {

@@ -2,6 +2,7 @@ import { test as base } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { ManagerPage } from "../pages/ManagerPage";
 import { CustomerPage } from "../pages/CustomerPage";
+import customers from "../test-data/customers.json";
 
 export type CustomerData = {
   firstName: string;
@@ -32,10 +33,8 @@ export const test = base.extend<MyFixtures>({
   },
 
   customerWithAccount: async ({ loginPage, managerPage }, use) => {
-    const firstName = "Mahmoud";
-    const lastName = "Hesham";
+    const { firstName, lastName, postCode } = customers[2];
     const fullName = `${firstName} ${lastName}`;
-    const postCode = "11828";
 
     await loginPage.goto();
     await loginPage.loginAsManager();
